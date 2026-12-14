@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const isoDate = post.data.pubDate.toISOString().slice(0, 10);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: isoDate,
+    dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString().slice(0, 10),
+    author: { '@type': 'Person', name: 'Samuel Glaume', jobTitle: 'Avocat en droit du travail' },
+    publisher: { '@type': 'LegalService', name: 'Cabinet Samuel Glaume', url: 'https://www.cabinet-samuel-glaume.com/' },
+    mainEntityOfPage: `https://www.cabinet-samuel-glaume.com/blog/${post.id}/`,
+    inLanguage: 'fr-FR',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://www.cabinet-samuel-glaume.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.cabinet-samuel-glaume.com/blog/' },
+      { '@type': 'ListItem', position: 3, name: post.data.title, item: `https://www.cabinet-samuel-glaume.com/blog/${post.id}/` },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <article class="prose">
+        <p class="post-meta">
+          Publié le {post.data.pubDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+          {post.data.tags.length > 0 && <> · {post.data.tags.map((t) => <span class="tag">{t}</span>)}</>}
+        </p>
+        <h1>{post.data.title}</h1>
+        <Content />
+        <hr style="border:none; border-top:1px solid var(--line); margin:2.5rem 0;" />
+        <p style="font-family:var(--font-ui); color:var(--muted); font-size:0.95rem;">
+          <em>Cet article est une information générale et ne constitue pas une consultation juridique. Pour votre situation personnelle, <a href="/contact/">prenez rendez-vous</a>.</em>
+        </p>
+        <p style="margin-top:1.5rem;">
+          <a class="btn btn-primary" href="/contact/">Être conseillé sur mon dossier</a>
+          <a class="btn btn-outline" href="/blog/" style="margin-left:0.6rem;">Tous les articles</a>
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

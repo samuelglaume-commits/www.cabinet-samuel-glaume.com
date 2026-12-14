@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'À propos du Cabinet Samuel Glaume',
+  url: 'https://www.cabinet-samuel-glaume.com/a-propos/',
+  about: { '@type': 'Attorney', name: 'Samuel Glaume', jobTitle: 'Avocat en droit du travail' },
+};
+---
+<BaseLayout
+  title="À propos — Cabinet Samuel Glaume, avocat en droit du travail à Paris"
+  description="Présentation du cabinet : spécialisation en droit du travail et droit social, accompagnement des PME/PMI et des cadres en Île-de-France, approche pédagogique et honoraires transparents."
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">À propos</p>
+      <h1>Un cabinet dédié au droit du travail, au plus près des réalités des entreprises franciliennes</h1>
+      <p>
+        Avocat au Barreau de Paris, <strong>Samuel Glaume</strong> a fait le choix d'une spécialisation exclusive en droit du
+        travail et en droit social. Le cabinet accompagne au quotidien les <strong>PME/PMI d'Île-de-France</strong> (rédaction
+        de contrats, procédures disciplinaires, ruptures, négociations collectives) comme les <strong>cadres et
+        dirigeants</strong> (négociation de départ, rupture conventionnelle, contentieux prud'homal).
+      </p>
+      <h2>Une méthode simple</h2>
+      <ul>
+        <li><strong>Écoute</strong> : comprendre la situation réelle, au-delà du seul exposé juridique</li>
+        <li><strong>Expliquer</strong> : vulgariser les règles applicables et les délais</li>
+        <li><strong>Chiffrer</strong> : remettre une proposition d'honoraires écrite avant toute intervention</li>
+        <li><strong>Agir</strong> : mener le dossier jusqu'à son terme, en présentiel ou en visioconférence</li>
+      </ul>
+      <h2>Zone d'intervention</h2>
+      <p>
+        Paris et l'ensemble de l'Île-de-France : Hauts-de-Seine (92), Seine-Saint-Denis (93), Val-de-Marne (94),
+        Seine-et-Marne (77), Yvelines (78), Essonne (91), Val-d'Oise (95) — ainsi qu'en visioconférence partout en France.
+      </p>
+      <p style="margin-top:2rem;">
+        <a class="btn btn-primary" href="/contact/">Prendre rendez-vous</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

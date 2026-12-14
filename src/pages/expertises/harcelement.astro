@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Prévention et traitement du harcèlement moral et sexuel au travail',
+  provider: { '@type': 'LegalService', name: 'Cabinet Samuel Glaume', url: 'https://www.cabinet-samuel-glaume.com/' },
+  areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+};
+---
+<BaseLayout
+  title="Avocat harcèlement moral ou sexuel au travail — Paris & Île-de-France"
+  description="Avocat spécialisé en harcèlement moral et sexuel au travail à Paris et en Île-de-France : prévention, enquête interne, défense des salariés victimes et accompagnement des PME dans leurs obligations légales."
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Expertise</p>
+      <h1>Harcèlement moral & sexuel : prévention, enquête et action en justice</h1>
+      <p>
+        L'employeur a une obligation de sécurité de résultat : il doit prévenir les faits de harcèlement, les faire cesser
+        lorsqu'ils sont portés à sa connaissance et les sanctionner. Le salarié victime dispose de recours civils et pénaux,
+        ainsi que d'une protection contre le licenciement.
+      </p>
+
+      <h2>Côté salarié victime</h2>
+      <ul>
+        <li>Constitution du dossier : écrits, témoignages, arrêts maladie, chronologie des faits</li>
+        <li>Alertes internes (RH, CSE, médecin du travail, inspection du travail)</li>
+        <li>Action en justice : résiliation judiciaire du contrat, dommages-intérêts, reconnaissance de la faute inexcusable de l'employeur</li>
+        <li>Protection contre le licenciement prononcé en rétorsion</li>
+      </ul>
+
+      <h2>Côté employeur (PME/PMI)</h2>
+      <ul>
+        <li>Mise en place du référent harcèlement et de la procédure de signalement</li>
+        <li>Conduite de l'enquête interne impartiale</li>
+        <li>Mesures conservatoires et sanctions disciplinaires adaptées</li>
+        <li>Défense en cas de mise en cause de la responsabilité de l'entreprise</li>
+      </ul>
+
+      <blockquote>
+        Agir tôt change l'issue d'un dossier : pour la victime comme pour l'employeur, la qualité des écrits et la rapidité
+        de la procédure sont déterminantes.
+      </blockquote>
+
+      <p style="margin-top:2rem;">
+        <a class="btn btn-primary" href="/contact/">Être accompagné en urgence</a>
+        <a class="btn btn-outline" href="/expertises/" style="margin-left:0.6rem;">Toutes les expertises</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
