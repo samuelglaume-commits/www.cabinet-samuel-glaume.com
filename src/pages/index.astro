@@ -5,28 +5,28 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'LegalService',
-    name: 'Cabinet Samuel Glaume — Avocat en droit du travail',
+    name: 'Cabinet Samuel Glaumé — Avocat en droit social',
     url: 'https://www.cabinet-samuel-glaume.com/',
     description:
-      "Avocat au Barreau de Paris, spécialisé en droit du travail : conseil et défense des PME/PMI, cadres et dirigeants en Île-de-France.",
-    areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+      "Avocat au Barreau de Paris, dont le domaine d'intervention est le droit social : conseil et défense des PME/PMI, cadres et dirigeants partout en France.",
+    areaServed: { '@type': 'Country', name: 'France' },
     priceRange: '€€',
-    telephone: '+33184000000',
+    telephone: '+33603231426',
     email: 'contact@cabinet-samuel-glaume.com',
     address: { '@type': 'PostalAddress', addressLocality: 'Paris', addressRegion: 'Île-de-France', addressCountry: 'FR' },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Attorney',
-    name: 'Samuel Glaume',
-    jobTitle: 'Avocat en droit du travail',
-    worksFor: { '@type': 'LegalService', name: 'Cabinet Samuel Glaume' },
-    areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+    name: 'Samuel Glaumé',
+    jobTitle: 'Avocat en droit social',
+    worksFor: { '@type': 'LegalService', name: 'Cabinet Samuel Glaumé' },
+    areaServed: { '@type': 'Country', name: 'France' },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Cabinet Samuel Glaume',
+    name: 'Cabinet Samuel Glaumé',
     url: 'https://www.cabinet-samuel-glaume.com/',
     inLanguage: 'fr-FR',
   },
@@ -36,7 +36,7 @@ const jsonLd = [
     mainEntity: [
       {
         '@type': 'Question',
-        name: "Combien coûte une consultation d'avocat en droit du travail ?",
+        name: "Combien coûte une consultation d'avocat en droit social ?",
         acceptedAnswer: {
           '@type': 'Answer',
           text: "Les honoraires sont fixés en toute transparence lors d'un premier rendez-vous, par écrit, conformément à la réglementation. Selon la nature du dossier, ils peuvent être forfaitaires ou au temps passé. Voir la page Honoraires.",
@@ -44,10 +44,10 @@ const jsonLd = [
       },
       {
         '@type': 'Question',
-        name: 'Intervenez-vous partout en Île-de-France ?',
+        name: 'Intervenez-vous partout en France ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "Oui. Le cabinet accompagne les entreprises et les salariés dans toute l'Île-de-France (Paris, Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne, Seine-et-Marne, Yvelines, Essonne, Val-d'Oise), en présentiel comme en visioconférence.",
+          text: "Oui. Le cabinet accompagne les entreprises et les salariés dans toute la France, en présentiel à Paris comme en visioconférence.",
         },
       },
       {
@@ -63,7 +63,7 @@ const jsonLd = [
         name: 'Travaillez-vous avec des PME/PMI ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "Oui, une part importante de l'activité du cabinet est consacrée à l'accompagnement des PME/PMI d'Île-de-France : rédaction de contrats, procédures disciplinaires, licenciements, ruptures conventionnelles, accords d'entreprise et défense en prud'hommes.",
+          text: "Oui, une part importante de l'activité du cabinet est consacrée à l'accompagnement des PME/PMI : rédaction de contrats, procédures disciplinaires, licenciements, ruptures conventionnelles, accords d'entreprise et défense en prud'hommes.",
         },
       },
     ],
@@ -78,15 +78,15 @@ const expertises = [
 ];
 ---
 <BaseLayout
-  title="Avocat droit du travail Île-de-France — PME/PMI & cadres | Cabinet Samuel Glaume"
-  description="Avocat en droit du travail à Paris et en Île-de-France. Conseil et défense des PME/PMI, cadres et dirigeants : licenciement, rupture conventionnelle, harcèlement, prud'hommes. Premier rendez-vous sous 48h."
+  title="Avocat en droit social — PME/PMI & cadres | Cabinet Samuel Glaumé"
+  description="Avocat en droit social à Paris. Conseil et défense des PME/PMI, cadres et dirigeants partout en France : licenciement, rupture conventionnelle, harcèlement, prud'hommes. Premier rendez-vous sous 48h."
   jsonLd={jsonLd}
 >
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <p class="eyebrow">Droit du travail · Droit social · Île-de-France</p>
-        <h1>Un avocat en droit du travail au service des PME/PMI et des cadres d'Île-de-France</h1>
+        <p class="eyebrow">Droit social · France entière</p>
+        <h1>Un avocat en droit social au service des PME/PMI et des cadres, partout en France</h1>
         <p class="lead">
           Cabinet dédié au droit social : rédaction de contrats, gestion des ruptures, défense devant le conseil de prud'hommes.
           Une approche claire, chiffrée et réactive, pensée pour les dirigeants de PME comme pour les cadres.
@@ -99,10 +99,10 @@ const expertises = [
       <aside class="hero-card">
         <h3>Pourquoi ce cabinet ?</h3>
         <ul>
-          <li>Spécialisation exclusive en droit du travail</li>
+          <li>Domaine d'intervention exclusif : le droit social</li>
           <li>Honoraires annoncés par écrit avant toute intervention</li>
           <li>Réponse sous 48 h ouvrées</li>
-          <li>Paris &amp; toute l'Île-de-France, présentiel ou visio</li>
+          <li>Toute la France, présentiel à Paris ou visio</li>
           <li>Défense des employeurs comme des salariés</li>
         </ul>
       </aside>
@@ -146,8 +146,8 @@ const expertises = [
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Blog</p>
-        <h2>Actualités et conseils pratiques en droit du travail</h2>
-        <p>Des articles courts et actionnables, pensés pour les dirigeants de PME/PMI, les DRH et les cadres.</p>
+        <h2>Analyses de décisions et conseils pratiques en droit social</h2>
+        <p>Des analyses courtes et actionnables, pensées pour les dirigeants de PME/PMI, les DRH et les cadres.</p>
       </div>
       <a class="btn btn-primary" href="/blog/">Lire le blog</a>
     </div>
@@ -161,12 +161,12 @@ const expertises = [
       </div>
       <div class="faq">
         <details>
-          <summary>Combien coûte une consultation d'avocat en droit du travail ?</summary>
+          <summary>Combien coûte une consultation d'avocat en droit social ?</summary>
           <p>Les honoraires sont fixés en toute transparence lors du premier rendez-vous et consignés dans une convention écrite, conformément à la réglementation. Selon le dossier : forfait ou temps passé. Détails sur la page <a href="/honoraires/">Honoraires</a>.</p>
         </details>
         <details>
-          <summary>Intervenez-vous partout en Île-de-France ?</summary>
-          <p>Oui : Paris et l'ensemble des départements franciliens (92, 93, 94, 95, 77, 78, 91), en présentiel ou en visioconférence.</p>
+          <summary>Intervenez-vous partout en France ?</summary>
+          <p>Oui : le cabinet intervient partout en France, en présentiel à Paris ou en visioconférence.</p>
         </details>
         <details>
           <summary>Que faire en cas de licenciement que je conteste ?</summary>
@@ -174,7 +174,7 @@ const expertises = [
         </details>
         <details>
           <summary>Travaillez-vous avec des PME/PMI ?</summary>
-          <p>Oui, les PME/PMI d'Île-de-France constituent une part importante de la clientèle du cabinet : contrats de travail, procédures disciplinaires, licenciements, ruptures conventionnelles, accords d'entreprise, défense en prud'hommes.</p>
+          <p>Oui, les PME/PMI constituent une part importante de la clientèle du cabinet : contrats de travail, procédures disciplinaires, licenciements, ruptures conventionnelles, accords d'entreprise, défense en prud'hommes.</p>
         </details>
       </div>
     </div>
@@ -184,7 +184,7 @@ const expertises = [
     <div class="container">
       <div class="cta-band">
         <div>
-          <h2>Un dossier en droit du travail à traiter ?</h2>
+          <h2>Un dossier en droit social à traiter ?</h2>
           <p>Premier rendez-vous sous 48 h ouvrées, à Paris ou en visioconférence.</p>
         </div>
         <a class="btn btn-gold" href="/contact/">Prendre rendez-vous</a>

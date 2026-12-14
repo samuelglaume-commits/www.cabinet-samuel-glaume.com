@@ -8,22 +8,22 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
-  name: 'Blog du Cabinet Samuel Glaume — droit du travail',
+  name: 'Blog du Cabinet Samuel Glaumé — analyses de décisions en droit social',
   url: 'https://www.cabinet-samuel-glaume.com/blog/',
   inLanguage: 'fr-FR',
 };
 ---
 <BaseLayout
-  title="Blog — Actualités & conseils en droit du travail (PME/PMI, cadres, Île-de-France)"
-  description="Articles courts et pratiques du Cabinet Samuel Glaume sur le droit du travail : licenciement, rupture conventionnelle, harcèlement, prud'hommes — pensés pour les PME/PMI et les cadres d'Île-de-France."
+  title="Blog — Analyses de décisions & conseils en droit social (PME/PMI, cadres)"
+  description="Analyses de décisions de justice et conseils pratiques du Cabinet Samuel Glaumé en droit social : licenciement, rupture conventionnelle, harcèlement, prud'hommes — pensés pour les PME/PMI, les DRH et les cadres."
   jsonLd={jsonLd}
 >
   <section class="section">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Blog</p>
-        <h1>Actualités et conseils en droit du travail</h1>
-        <p>Des posts courts, directement actionnables, écrits pour les dirigeants de PME/PMI, les DRH et les cadres.</p>
+        <h1>Analyses de décisions et conseils en droit social</h1>
+        <p>Des analyses courtes, directement actionnables, écrites pour les dirigeants de PME/PMI, les DRH et les cadres.</p>
       </div>
       <div class="post-list">
         {posts.map((post) => (

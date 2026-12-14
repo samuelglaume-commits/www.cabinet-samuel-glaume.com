@@ -5,13 +5,13 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   serviceType: 'Négociation et sécurisation de ruptures conventionnelles',
-  provider: { '@type': 'LegalService', name: 'Cabinet Samuel Glaume', url: 'https://www.cabinet-samuel-glaume.com/' },
-  areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+  provider: { '@type': 'LegalService', name: 'Cabinet Samuel Glaumé', url: 'https://www.cabinet-samuel-glaume.com/' },
+  areaServed: { '@type': 'Country', name: 'France' },
 };
 ---
 <BaseLayout
-  title="Avocat rupture conventionnelle — négociation & homologation (Paris, Île-de-France)"
-  description="Avocat en rupture conventionnelle à Paris et en Île-de-France : négociation de l'indemnité spécifique, rupture conventionnelle individuelle ou collective, homologation. Conseil des PME/PMI et des cadres dirigeants."
+  title="Avocat rupture conventionnelle — négociation & homologation (Paris, France entière)"
+  description="Avocat en rupture conventionnelle, à Paris et partout en France : négociation de l'indemnité spécifique, rupture conventionnelle individuelle ou collective, homologation. Conseil des PME/PMI et des cadres dirigeants."
   jsonLd={jsonLd}
 >
   <section class="section">
@@ -20,8 +20,7 @@ const jsonLd = {
       <h1>Rupture conventionnelle : négocier et sécuriser la sortie</h1>
       <p>
         La rupture conventionnelle permet à l'employeur et au salarié de mettre fin au contrat de travail d'un commun
-        accord. Mal négociée, elle peut priver le salarié de l'indemnité chômage ou l'exposer à une requalification ; mal
-        rédigée côté employeur, elle ouvre la voie à une contestation.
+        accord. Mal négociée ou mal rédigée, elle ouvre la voie à une contestation.
       </p>
 
       <h2>Pour les cadres et dirigeants</h2>
@@ -42,7 +41,7 @@ const jsonLd = {
       <h2>Points de vigilance</h2>
       <ul>
         <li>Le salarié doit bénéficier d'un délai de rétractation de 15 jours calendaires après signature</li>
-        <li>L'homologation par l'administration (DIRECCTE) est requise pour les salariés protégés</li>
+        <li>L'homologation par l'administration (DREETS) est requise pour les salariés protégés</li>
         <li>Aucune pression ne doit être exercée : une rupture signée « sous la menace d'un licenciement » peut être annulée</li>
       </ul>
 
