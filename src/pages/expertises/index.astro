@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const items = [
+  { href: '/expertises/licenciement/', title: 'Licenciement', text: 'Licenciement pour motif personnel ou économique : procédure, indemnités, sécurisation côté employeur, recours côté salarié.' },
+  { href: '/expertises/rupture-conventionnelle/', title: 'Rupture conventionnelle', text: 'Négociation et homologation des ruptures conventionnelles individuelles ou collectives.' },
+  { href: '/expertises/harcelement/', title: 'Harcèlement moral & sexuel', text: 'Prévention, enquête interne, mesures conservatoires et action en justice.' },
+  { href: '/expertises/contentieux-prudhommes/', title: 'Contentieux prud’homal', text: 'Défense devant le conseil de prud’hommes et la cour d’appel, en demande comme en défense.' },
+];
+---
+<BaseLayout
+  title="Expertises en droit du travail — licenciement, rupture conventionnelle, harcèlement, prud’hommes"
+  description="Expertises du cabinet en droit du travail pour les PME/PMI et cadres d'Île-de-France : licenciement, rupture conventionnelle, harcèlement, contentieux prud'homal."
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Expertises</p>
+        <h1>Droit du travail : conseil, rédaction et contentieux</h1>
+        <p>Le cabinet intervient sur l'ensemble de la chaîne du droit social, pour les employeurs (PME/PMI franciliennes) comme pour les salariés (cadres et non-cadres).</p>
+      </div>
+      <div class="grid-2">
+        {items.map((e) => (
+          <article class="card">
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+            <a class="card-link" href={e.href}>Voir la fiche</a>
+          </article>
+        ))}
+      </div>
+      <div class="cta-band" style="margin-top:2.5rem;">
+        <div>
+          <h2>Votre situation ne figure pas ici ?</h2>
+          <p>Contrats, forfait jours, télétravail, accords collectifs, mobilité…</p>
+        </div>
+        <a class="btn btn-gold" href="/contact/">Poser votre question</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

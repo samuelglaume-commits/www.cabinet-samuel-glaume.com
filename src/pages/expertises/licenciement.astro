@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Conseil et défense en licenciement (droit du travail)',
+  provider: { '@type': 'LegalService', name: 'Cabinet Samuel Glaume', url: 'https://www.cabinet-samuel-glaume.com/' },
+  areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+};
+---
+<BaseLayout
+  title="Avocat licenciement — Paris & Île-de-France (employeur et salarié)"
+  description="Avocat spécialisé en licenciement à Paris et en Île-de-France : procédure de licenciement pour motif personnel ou économique, indemnités, contestation et défense devant le conseil de prud'hommes. PME/PMI et cadres."
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Expertise</p>
+      <h1>Licenciement : sécuriser la procédure ou contester la rupture</h1>
+      <p>
+        Le licenciement est la rupture du contrat de travail à l'initiative de l'employeur. Qu'il soit fondé sur un motif
+        personnel (insuffisance, faute) ou économique (difficultés de l'entreprise, suppression de poste), il obéit à une
+        procédure stricte dont le non-respect expose l'employeur à des condamnations lourdes, et prive parfois le salarié
+        de droits importants s'il signe sans conseil.
+      </p>
+
+      <h2>Côté employeur (PME/PMI d'Île-de-France)</h2>
+      <ul>
+        <li>Rédaction de la lettre de convocation à l'entretien préalable et préparation de l'entretien</li>
+        <li>Rédaction de la lettre de licenciement et calcul des indemnités (légale, conventionnelle, dommages)</li>
+        <li>Procédure de licenciement économique : plan de sauvegarde de l'emploi (PSE), critères d'ordre des licenciements, consultation du CSE</li>
+        <li>Prévention du risque prud'homal et défense en cas de contestation</li>
+      </ul>
+
+      <h2>Côté salarié (cadres et non-cadres)</h2>
+      <ul>
+        <li>Analyse de la régularité de la procédure et du motif invoqué</li>
+        <li>Vérification du calcul des indemnités de licenciement et de rupture</li>
+        <li>Action devant le conseil de prud'hommes (délai de 12 mois) : licenciement sans cause réelle et sérieuse, nul, etc.</li>
+        <li>Négociation d'une rupture conventionnelle en alternative au licenciement</li>
+      </ul>
+
+      <blockquote>
+        Un licenciement mal préparé coûte souvent plus cher qu'un accompagnement juridique en amont. À l'inverse, un salarié
+        qui signe une rupture conventionnelle sous la pression du licenciement peut perdre des droits significatifs.
+      </blockquote>
+
+      <h2>Questions fréquentes</h2>
+      <div class="faq">
+        <details>
+          <summary>Quel est le délai pour contester un licenciement ?</summary>
+          <p>Le salarié dispose d'un délai de <strong>12 mois</strong> à compter de la notification du licenciement pour saisir le conseil de prud'hommes.</p>
+        </details>
+        <details>
+          <summary>Quelles indemnités sont dues en cas de licenciement ?</summary>
+          <p>Au minimum l'indemnité légale de licenciement (ou conventionnelle si plus favorable), le solde de tout compte, et l'indemnité compensatrice de préavis si le préavis n'est pas effectué. Des dommages-intérêts peuvent s'ajouter en cas de licenciement abusif.</p>
+        </details>
+      </div>
+
+      <p style="margin-top:2rem;">
+        <a class="btn btn-primary" href="/contact/">Confier mon dossier</a>
+        <a class="btn btn-outline" href="/expertises/" style="margin-left:0.6rem;">Toutes les expertises</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

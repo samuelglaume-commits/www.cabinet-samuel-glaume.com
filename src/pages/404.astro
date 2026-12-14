@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Page non trouvée (404)"
+  description="La page demandée n'existe pas. Retournez à l'accueil du Cabinet Samuel Glaume, avocat en droit du travail à Paris et en Île-de-France."
+>
+  <section class="section">
+    <div class="container" style="text-align:center; padding:3rem 0;">
+      <p class="eyebrow">Erreur 404</p>
+      <h1>Cette page n'existe pas</h1>
+      <p style="color:var(--muted);">Retournez à l'accueil ou découvrez nos expertises en droit du travail.</p>
+      <div class="hero-cta" style="justify-content:center;">
+        <a class="btn btn-primary" href="/">Accueil</a>
+        <a class="btn btn-outline" href="/expertises/">Expertises</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

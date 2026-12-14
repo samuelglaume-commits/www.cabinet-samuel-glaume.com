@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LegalService',
+    name: 'Cabinet Samuel Glaume — Avocat en droit du travail',
+    url: 'https://www.cabinet-samuel-glaume.com/',
+    description:
+      "Avocat au Barreau de Paris, spécialisé en droit du travail : conseil et défense des PME/PMI, cadres et dirigeants en Île-de-France.",
+    areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+    priceRange: '€€',
+    telephone: '+33184000000',
+    email: 'contact@cabinet-samuel-glaume.com',
+    address: { '@type': 'PostalAddress', addressLocality: 'Paris', addressRegion: 'Île-de-France', addressCountry: 'FR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Attorney',
+    name: 'Samuel Glaume',
+    jobTitle: 'Avocat en droit du travail',
+    worksFor: { '@type': 'LegalService', name: 'Cabinet Samuel Glaume' },
+    areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Cabinet Samuel Glaume',
+    url: 'https://www.cabinet-samuel-glaume.com/',
+    inLanguage: 'fr-FR',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: "Combien coûte une consultation d'avocat en droit du travail ?",
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Les honoraires sont fixés en toute transparence lors d'un premier rendez-vous, par écrit, conformément à la réglementation. Selon la nature du dossier, ils peuvent être forfaitaires ou au temps passé. Voir la page Honoraires.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Intervenez-vous partout en Île-de-France ?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Oui. Le cabinet accompagne les entreprises et les salariés dans toute l'Île-de-France (Paris, Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne, Seine-et-Marne, Yvelines, Essonne, Val-d'Oise), en présentiel comme en visioconférence.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Que faire en cas de licenciement que je conteste ?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Le salarié dispose d'un délai de 12 mois pour saisir le conseil de prud'hommes. Il est recommandé de réunir rapidement les pièces du dossier (contrat, bulletins, échanges écrits) et de consulter un avocat avant toute signature.",
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Travaillez-vous avec des PME/PMI ?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: "Oui, une part importante de l'activité du cabinet est consacrée à l'accompagnement des PME/PMI d'Île-de-France : rédaction de contrats, procédures disciplinaires, licenciements, ruptures conventionnelles, accords d'entreprise et défense en prud'hommes.",
+        },
+      },
+    ],
+  },
+];
+
+const expertises = [
+  { href: '/expertises/licenciement/', title: 'Licenciement', text: "Sécuriser vos procédures de licenciement (motif personnel ou économique) et défendre les salariés contestant leur rupture." },
+  { href: '/expertises/rupture-conventionnelle/', title: 'Rupture conventionnelle', text: "Négocier ou sécuriser une rupture conventionnelle individuelle ou collective, dans l'intérêt de la PME comme du cadre." },
+  { href: '/expertises/harcelement/', title: 'Harcèlement moral & sexuel', text: "Prévenir, instruire et traiter les situations de harcèlement, côté employeur comme côté salarié." },
+  { href: '/expertises/contentieux-prudhommes/', title: "Contentieux prud'homal", text: "Représentation devant le conseil de prud'hommes, en demande comme en défense, à tous les niveaux de juridiction." },
+];
+---
+<BaseLayout
+  title="Avocat droit du travail Île-de-France — PME/PMI & cadres | Cabinet Samuel Glaume"
+  description="Avocat en droit du travail à Paris et en Île-de-France. Conseil et défense des PME/PMI, cadres et dirigeants : licenciement, rupture conventionnelle, harcèlement, prud'hommes. Premier rendez-vous sous 48h."
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Droit du travail · Droit social · Île-de-France</p>
+        <h1>Un avocat en droit du travail au service des PME/PMI et des cadres d'Île-de-France</h1>
+        <p class="lead">
+          Cabinet dédié au droit social : rédaction de contrats, gestion des ruptures, défense devant le conseil de prud'hommes.
+          Une approche claire, chiffrée et réactive, pensée pour les dirigeants de PME comme pour les cadres.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="/contact/">Prendre rendez-vous</a>
+          <a class="btn btn-outline" href="/expertises/">Découvrir les expertises</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h3>Pourquoi ce cabinet ?</h3>
+        <ul>
+          <li>Spécialisation exclusive en droit du travail</li>
+          <li>Honoraires annoncés par écrit avant toute intervention</li>
+          <li>Réponse sous 48 h ouvrées</li>
+          <li>Paris &amp; toute l'Île-de-France, présentiel ou visio</li>
+          <li>Défense des employeurs comme des salariés</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Expertises</p>
+        <h2>Un accompagnement juridique complet, côté employeur comme côté salarié</h2>
+        <p>Chaque dossier est traité personnellement, avec une stratégie expliquée dès le premier rendez-vous.</p>
+      </div>
+      <div class="grid-3">
+        {expertises.slice(0, 3).map((e) => (
+          <article class="card">
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+            <a class="card-link" href={e.href}>En savoir plus</a>
+          </article>
+        ))}
+      </div>
+      <div class="grid-2" style="margin-top:1.4rem;">
+        {expertises.slice(3).map((e) => (
+          <article class="card">
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+            <a class="card-link" href={e.href}>En savoir plus</a>
+          </article>
+        ))}
+        <article class="card" style="background:var(--navy); border-color:var(--navy);">
+          <h3 style="color:#fff;">Une question urgente ?</h3>
+          <p style="color:#c7d0e2;">Licenciement notifié, convocation disciplinaire, rupture à négocier : ne signez rien sans conseil.</p>
+          <a class="card-link" style="color:var(--gold-soft);" href="/contact/">Contacter le cabinet</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Blog</p>
+        <h2>Actualités et conseils pratiques en droit du travail</h2>
+        <p>Des articles courts et actionnables, pensés pour les dirigeants de PME/PMI, les DRH et les cadres.</p>
+      </div>
+      <a class="btn btn-primary" href="/blog/">Lire le blog</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions fréquentes</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Combien coûte une consultation d'avocat en droit du travail ?</summary>
+          <p>Les honoraires sont fixés en toute transparence lors du premier rendez-vous et consignés dans une convention écrite, conformément à la réglementation. Selon le dossier : forfait ou temps passé. Détails sur la page <a href="/honoraires/">Honoraires</a>.</p>
+        </details>
+        <details>
+          <summary>Intervenez-vous partout en Île-de-France ?</summary>
+          <p>Oui : Paris et l'ensemble des départements franciliens (92, 93, 94, 95, 77, 78, 91), en présentiel ou en visioconférence.</p>
+        </details>
+        <details>
+          <summary>Que faire en cas de licenciement que je conteste ?</summary>
+          <p>Le délai pour saisir le conseil de prud'hommes est de 12 mois. Réunissez rapidement contrat, bulletins de salaire et échanges écrits, et consultez avant de signer quoi que ce soit (notamment une rupture conventionnelle présentée comme une alternative).</p>
+        </details>
+        <details>
+          <summary>Travaillez-vous avec des PME/PMI ?</summary>
+          <p>Oui, les PME/PMI d'Île-de-France constituent une part importante de la clientèle du cabinet : contrats de travail, procédures disciplinaires, licenciements, ruptures conventionnelles, accords d'entreprise, défense en prud'hommes.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>Un dossier en droit du travail à traiter ?</h2>
+          <p>Premier rendez-vous sous 48 h ouvrées, à Paris ou en visioconférence.</p>
+        </div>
+        <a class="btn btn-gold" href="/contact/">Prendre rendez-vous</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'Défense devant le conseil de prud’hommes et la cour d’appel',
+  provider: { '@type': 'LegalService', name: 'Cabinet Samuel Glaume', url: 'https://www.cabinet-samuel-glaume.com/' },
+  areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+};
+---
+<BaseLayout
+  title="Avocat conseil de prud'hommes — Paris & Île-de-France (demande et défense)"
+  description="Avocat devant le conseil de prud'hommes à Paris et en Île-de-France : défense des PME/PMI employeur et des salariés cadres, rédaction des conclusions, plaidoirie, exécution des décisions."
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Expertise</p>
+      <h1>Contentieux prud'homal : une défense structurée, en demande comme en défense</h1>
+      <p>
+        Le conseil de prud'hommes est la juridiction du travail. Le cabinet représente et défend les entreprises (PME/PMI
+        franciliennes) comme les salariés (cadres et non-cadres) devant le bureau de conciliation comme devant le bureau de
+        jugement, et en appel.
+      </p>
+
+      <h2>Types de dossiers traités</h2>
+      <ul>
+        <li>Contestation de licenciement (sans cause réelle et sérieuse, nul)</li>
+        <li>Rupture conventionnelle contestée ou requalifiée</li>
+        <li>Harcèlement moral et sexuel</li>
+        <li>Rappels de salaire, heures supplémentaires, forfait jours</li>
+        <li>Requalification de contrat (CDD, intérim, stage, freelance)</li>
+        <li>Exécution et contestation de clause de non-concurrence</li>
+      </ul>
+
+      <h2>Déroulement d'une procédure</h2>
+      <ul>
+        <li><strong>Conciliation</strong> : tentative d'accord devant le bureau de conciliation</li>
+        <li><strong>Jugement</strong> : bureau de jugement (départage si nécessaire), puis éventuellement appel</li>
+        <li><strong>Exécution</strong> : suivi du paiement des condamnations ou de la réintégration</li>
+      </ul>
+
+      <p style="margin-top:2rem;">
+        <a class="btn btn-primary" href="/contact/">Évaluer mon dossier</a>
+        <a class="btn btn-outline" href="/expertises/" style="margin-left:0.6rem;">Toutes les expertises</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

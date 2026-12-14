@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Blog du Cabinet Samuel Glaume — droit du travail',
+  url: 'https://www.cabinet-samuel-glaume.com/blog/',
+  inLanguage: 'fr-FR',
+};
+---
+<BaseLayout
+  title="Blog — Actualités & conseils en droit du travail (PME/PMI, cadres, Île-de-France)"
+  description="Articles courts et pratiques du Cabinet Samuel Glaume sur le droit du travail : licenciement, rupture conventionnelle, harcèlement, prud'hommes — pensés pour les PME/PMI et les cadres d'Île-de-France."
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Blog</p>
+        <h1>Actualités et conseils en droit du travail</h1>
+        <p>Des posts courts, directement actionnables, écrits pour les dirigeants de PME/PMI, les DRH et les cadres.</p>
+      </div>
+      <div class="post-list">
+        {posts.map((post) => (
+          <article class="post-card">
+            <p class="post-meta">
+              {post.data.pubDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+              {post.data.tags.length > 0 && <> · {post.data.tags.map((t) => <span class="tag">{t}</span>)}</>}
+            </p>
+            <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+            <p>{post.data.description}</p>
+            <a class="card-link" href={`/blog/${post.id}/`}>Lire l'article</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
