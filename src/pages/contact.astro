@@ -4,21 +4,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
-  name: 'Contact — Cabinet Samuel Glaume',
+  name: 'Contact — Cabinet Samuel Glaumé',
   url: 'https://www.cabinet-samuel-glaume.com/contact/',
   contactPoint: {
     '@type': 'ContactPoint',
-    contactType: 'Rendez-vous avocat droit du travail',
-    telephone: '+33184000000',
+    contactType: 'Rendez-vous avocat en droit social',
+    telephone: '+33603231426',
     email: 'contact@cabinet-samuel-glaume.com',
-    areaServed: 'Île-de-France',
+    areaServed: 'France',
     availableLanguage: 'Français',
   },
 };
 ---
 <BaseLayout
-  title="Contact & rendez-vous — Avocat droit du travail Paris & Île-de-France"
-  description="Contactez le Cabinet Samuel Glaume, avocat en droit du travail à Paris et en Île-de-France. Premier rendez-vous sous 48 h ouvrées, à Paris ou en visioconférence. Réponse garantie sous 24 h ouvrées."
+  title="Contact & rendez-vous — Avocat en droit social (Paris & France entière)"
+  description="Contactez le Cabinet Samuel Glaumé, avocat en droit social. Premier rendez-vous sous 48 h ouvrées, en présentiel à Paris ou en visioconférence partout en France. Réponse garantie sous 24 h ouvrées."
   jsonLd={jsonLd}
 >
   <section class="section">
@@ -28,7 +28,7 @@ const jsonLd = {
         <h1>Prendre rendez-vous</h1>
         <p>
           Exposez brièvement votre situation (sans données sensibles) : le cabinet vous répond sous
-          <strong>24 h ouvrées</strong> et vous propose un premier rendez-vous sous <strong>48 h</strong>, à Paris ou en visioconférence.
+          <strong>24 h ouvrées</strong> et vous propose un premier rendez-vous sous <strong>48 h</strong>, en présentiel à Paris ou en visioconférence.
         </p>
       </div>
       <div class="grid-2" style="align-items:start;">
@@ -66,14 +66,14 @@ const jsonLd = {
         <aside class="card">
           <h3>Coordonnées</h3>
           <p>
-            <strong>Cabinet Samuel Glaume</strong><br />
+            <strong>Cabinet Samuel Glaumé</strong><br />
             Avocat au Barreau de Paris<br />
-            Paris 8<sup>e</sup> — sur rendez-vous<br />
-            Île-de-France &amp; visioconférence
+            Paris 16<sup>e</sup> — sur rendez-vous<br />
+            France entière &amp; visioconférence
           </p>
           <p>
             E-mail : <a href="mailto:contact@cabinet-samuel-glaume.com">contact@cabinet-samuel-glaume.com</a><br />
-            Tél. : <a href="tel:+33184000000">01 84 00 00 00</a>
+            Tél. : <a href="tel:+33603231426">06 03 23 14 26</a>
           </p>
           <h3>Urgence</h3>
           <p>Convocation à un entretien préalable, licenciement notifié aujourd'hui, délai de recours qui court : mentionnez « urgent » dans votre message.</p>

@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { title, description, ogType = 'website', jsonLd } = Astro.props;
-const siteName = 'Cabinet Samuel Glaume';
+const siteName = 'Cabinet Samuel Glaumé';
 const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = 'https://www.cabinet-samuel-glaume.com/og-image.svg';
