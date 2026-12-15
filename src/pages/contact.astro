@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+const FORM_ENDPOINT = 'https://formspree.io/f/REMPLACER_PAR_VOTRE_ID_FORMSPREE';
+const merci = Astro.url.searchParams.get('merci') === '1';
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
@@ -33,37 +36,50 @@ const jsonLd = {
         </p>
       </div>
       <div class="grid-2" style="align-items:start;">
-        <form class="card" method="post" action="mailto:contact@cabinet-samuel-glaume.com" enctype="text/plain">
-          <div class="form-grid">
-            <div>
-              <label for="nom">Nom complet</label>
-              <input id="nom" name="nom" type="text" required autocomplete="name" />
+        <div class="card">
+          {merci && (
+            <div style="background:rgba(201,162,39,0.18); border:1px solid var(--gold); border-radius:10px; padding:1rem 1.2rem; margin-bottom:1.2rem; font-family:var(--font-ui);">
+              <strong>Message bien envoyé.</strong> Le cabinet vous répond sous 24 h ouvrées. En cas d'urgence (convocation à un entretien préalable, délai de recours), appelez directement le 06 03 23 14 26.
             </div>
-            <div>
-              <label for="email">E-mail</label>
-              <input id="email" name="email" type="email" required autocomplete="email" />
+          )}
+          <form method="post" action={FORM_ENDPOINT}>
+            <input type="hidden" name="_subject" value="Nouveau message — site du Cabinet Samuel Glaumé" />
+            <input type="hidden" name="_next" value="https://www.cabinet-samuel-glaume.com/contact/?merci=1" />
+            <input type="text" name="_gotcha" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="form-grid">
+              <div>
+                <label for="nom">Nom complet</label>
+                <input id="nom" name="nom" type="text" required autocomplete="name" />
+              </div>
+              <div>
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" required autocomplete="email" />
+              </div>
+              <div>
+                <label for="tel">Téléphone (facultatif)</label>
+                <input id="tel" name="tel" type="tel" autocomplete="tel" />
+              </div>
+              <div>
+                <label for="qualite">Vous êtes</label>
+                <select id="qualite" name="qualite">
+                  <option>Dirigeant / RH de PME-PMI</option>
+                  <option>Cadre ou salarié</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="message">Votre situation (quelques lignes)</label>
+                <textarea id="message" name="message" rows="6" required placeholder="Ex. : mon salarié a reçu une convocation à un entretien préalable…"></textarea>
+              </div>
+              <div class="full">
+                <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+                <p style="font-family:var(--font-ui); font-size:0.8rem; color:var(--muted); margin:0.8rem 0 0;">
+                  Aucun fichier ne peut être joint via ce formulaire. Ne transmettez aucune donnée sensible ici ; le secret professionnel s'applique dès le premier rendez-vous.
+                </p>
+              </div>
             </div>
-            <div>
-              <label for="tel">Téléphone (facultatif)</label>
-              <input id="tel" name="tel" type="tel" autocomplete="tel" />
-            </div>
-            <div>
-              <label for="qualite">Vous êtes</label>
-              <select id="qualite" name="qualite">
-                <option>Dirigeant / RH de PME-PMI</option>
-                <option>Cadre ou salarié</option>
-                <option>Autre</option>
-              </select>
-            </div>
-            <div class="full">
-              <label for="message">Votre situation (quelques lignes)</label>
-              <textarea id="message" name="message" rows="6" required placeholder="Ex. : mon salarié a reçu une convocation à un entretien préalable…"></textarea>
-            </div>
-            <div class="full">
-              <button class="btn btn-primary" type="submit">Envoyer la demande</button>
-            </div>
-          </div>
-        </form>
+          </form>
+        </div>
         <aside class="card">
           <h3>Coordonnées</h3>
           <p>
@@ -77,7 +93,7 @@ const jsonLd = {
             Tél. : <a href="tel:+33603231426">06 03 23 14 26</a>
           </p>
           <h3>Urgence</h3>
-          <p>Convocation à un entretien préalable, licenciement notifié aujourd'hui, délai de recours qui court : mentionnez « urgent » dans votre message.</p>
+          <p>Convocation à un entretien préalable, licenciement notifié aujourd'hui, délai de recours qui court : mentionnez « urgent » dans votre message, ou appelez directement.</p>
         </aside>
       </div>
     </div>
