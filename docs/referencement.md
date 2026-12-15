@@ -11,6 +11,10 @@ Site : https://www.cabinet-samuel-glaume.com (Astro statique, déployé sur GitH
 - Perf : CSS inline automatique, site 100 % statique, polices `display=swap`
 - Pages SEO : `/faq/`, `/zones-intervention/` (Paris + 8 départements IDF)
 
+## Contact (pas de formulaire)
+
+Le site ne comporte volontairement **aucun formulaire** : les demandes passent par e-mail (**samuel.glaume@avocat.fr**) ou par téléphone (**06 03 23 14 26**). Aucune pièce jointe n'est transmise avant ouverture du dossier (secret professionnel).
+
 ## À faire côté Google & externe (checklist)
 
 ### Semaine 1 — fondations
