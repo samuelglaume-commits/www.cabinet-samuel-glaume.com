@@ -11,6 +11,19 @@ Site : https://www.cabinet-samuel-glaume.com (Astro statique, déployé sur GitH
 - Perf : CSS inline automatique, site 100 % statique, polices `display=swap`
 - Pages SEO : `/faq/`, `/zones-intervention/` (Paris + 8 départements IDF)
 
+## Formulaire de contact (à activer une fois pour toutes)
+
+Le site est statique : le formulaire de `/contact/` envoie les messages via **Formspree** (gratuit, 50 envois/mois, anti-spam inclus, aucune pièce jointe possible).
+
+1. Créez un compte sur https://formspree.io (e-mail : `contact@cabinet-samuel-glaume.com`)
+2. Cliquez **« New Form »** → donnez un nom (ex. « site-cabinet") → copiez l'ID du formulaire (format `abcd1234`)
+3. Dans le code, remplacez `REMPLACER_PAR_VOTRE_ID_FORMSPREE` par cet ID dans `src/pages/contact.astro` (constante `FORM_ENDPOINT` en haut du fichier)
+4. Dans Formspree, validez l'e-mail de confirmation envoyé à `contact@cabinet-samuel-glaume.com`
+5. Testez : remplissez le formulaire sur le site → vous recevez le message par e-mail, et le visiteur voit la page « merci »
+6. (Option) Dans Formspree → Settings du form → « Notifications » pour être alerté à chaque message
+
+Alternative sans compte : remplacer `FORM_ENDPOINT` par `https://formsubmit.co/contact@cabinet-samuel-glaume.com` (une seule confirmation par e-mail).
+
 ## À faire côté Google & externe (checklist)
 
 ### Semaine 1 — fondations
