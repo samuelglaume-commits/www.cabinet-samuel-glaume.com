@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const keywords = ["prud","contentieux","cadres","licenciement"];
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const related = allPosts
+  .filter((p) => {
+    const hay = `${p.id} ${p.data.tags.join(' ')}`.toLowerCase();
+    return keywords.some((k) => hay.includes(k));
+  })
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
+
+const others = [{ slug: 'avocat-prudhommes-paris', city: 'Paris', dept: '75' }, { slug: 'avocat-prudhommes-creteil', city: 'Créteil', dept: '94' }, { slug: 'avocat-prudhommes-bobigny', city: 'Bobigny', dept: '93' }, { slug: 'avocat-prudhommes-versailles', city: 'Versailles', dept: '78' }];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: "Défense devant le conseil de prud'hommes de Nanterre",
+    provider: { '@type': 'LegalService', name: 'Cabinet Samuel Glaumé', url: 'https://www.cabinet-samuel-glaume.com/' },
+    areaServed: { '@type': 'AdministrativeArea', name: 'Hauts-de-Seine (92)' },
+  },
+];
+---
+<BaseLayout
+  title="Avocat prud'hommes Nanterre (92) — défense PME et cadres"
+  description="Avocat devant le conseil de prud'hommes de Nanterre : défense des PME et des cadres des Hauts-de-Seine, de la saisine à l'appel. Conseil sous 48 h, présentiel à Paris ou visio."
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Expertise</p>
+      <h1>Avocat devant le conseil de prud'hommes de Nanterre (Hauts-de-Seine)</h1>
+      <p>Le conseil de prud'hommes de Nanterre couvre les Hauts-de-Seine, l'un des départements au tissu économique le plus dense de France : sièges sociaux à La Défense, entreprises de services aux entreprises, industrie, commerce. Le cabinet y assiste les employeurs comme les salariés dans l'ensemble du contentieux du travail.</p>
+
+      <h2>Spécificités du contentieux devant le conseil de prud'hommes de Nanterre</h2>
+      <ul>
+        <li>Contentieux des sièges sociaux et des groupes installés à La Défense et dans l'ouest parisien : plans de départ, ruptures de cadres dirigeants, clauses de mobilité.</li>
+        <li>Dossiers de PME de services aux entreprises (conseil, informatique, ingénierie) : requalification de contrats, temps partiel, frais professionnels.</li>
+        <li>Contentieux sociaux des sites industriels des Hauts-de-Seine : accidents du travail, inaptitude, obligations de reclassement.</li>
+        <li>Procédure d'appel devant la cour d'appel de Versailles, dont le ressort couvre les Hauts-de-Seine.</li>
+      </ul>
+
+      <h2>Comment se déroule un contentieux devant le conseil de prud'hommes de Nanterre ?</h2>
+      <ul>
+        <li><strong>Saisine</strong> : rédaction de la requête ou des conclusions, chiffrage précis des demandes ou des résistances.</li>
+        <li><strong>Conciliation</strong> : tentative d'accord devant le bureau de conciliation, négociation d'une transaction si elle est préférable à un jugement.</li>
+        <li><strong>Jugement</strong> : audiences de plaidoirie, dépôt d'écritures, éventuel départage par un juge départiteur.</li>
+        <li><strong>Voies de recours</strong> : appel, pourvoi en cassation, exécution des décisions.</li>
+      </ul>
+
+      <h2>Un accompagnement des deux côtés de la table</h2>
+      <p>
+        Le cabinet défend indifféremment les employeurs (PME/PMI) et les salariés (cadres et non-cadres) : cette double
+        pratique alimente la stratégie de chaque dossier, puisque les raisonnements de la partie adverse sont connus
+        de l'intérieur. Les honoraires sont annoncés par écrit avant toute intervention et la réponse à toute demande
+        intervient sous 48 heures ouvrées.
+      </p>
+
+      {related.length > 0 && (
+        <section style="margin-top:2.5rem;">
+          <h2>Articles du blog sur ce thème</h2>
+          <div class="post-list">
+            {related.map((r) => (
+              <article class="post-card">
+                <p class="post-meta">{r.data.pubDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                <h3 style="font-size:1.1rem;"><a href={`/blog/${r.id}/`}>{r.data.title}</a></h3>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <h2>Autres conseils de prud'hommes d'Île-de-France</h2>
+      <ul>
+        {others.map((o) => (
+          <li><a href={`/expertises/${o.slug}/`}>Avocat prud'hommes {o.city} ({o.dept})</a></li>
+        ))}
+      </ul>
+
+      <p style="margin-top:2rem;">
+        <a class="btn btn-primary" href="/contact/">Évaluer mon dossier</a>
+        <a class="btn btn-outline" href="/expertises/contentieux-prudhommes/" style="margin-left:0.6rem;">Le contentieux prud'homal</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
