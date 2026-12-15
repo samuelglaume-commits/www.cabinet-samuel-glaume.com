@@ -44,15 +44,23 @@ const faqs = [
   },
 ];
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': 'https://www.cabinet-samuel-glaume.com/faq/#webpage',
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: '.faq summary, .faq p' },
+  },
+];
 ---
 <BaseLayout
   title="FAQ — Questions fréquentes en droit du travail (licenciement, rupture, harcèlement, prud'hommes)"

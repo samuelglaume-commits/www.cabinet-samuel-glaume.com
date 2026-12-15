@@ -6,8 +6,26 @@ function slugify(s: string): string {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+export async function getStaticPaths() {
+  const pageSize = 10;
+  const posts = (await getCollection('blog', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const pageCount = Math.max(1, Math.ceil(posts.length / pageSize));
+  return Array.from({ length: pageCount }, (_, i) => ({
+    params: { page: i === 0 ? undefined : String(i + 1) },
+    props: {
+      posts: posts.slice(i * pageSize, (i + 1) * pageSize),
+      current: i + 1,
+      pageCount,
+      hasPrev: i > 0,
+      hasNext: i < pageCount - 1,
+    },
+  }));
+}
+
+const { posts, current, pageCount, hasPrev, hasNext } = Astro.props;
+const prevUrl = current > 2 ? `/blog/${current - 1}/` : '/blog/';
+const nextUrl = `/blog/${current + 1}/`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -18,7 +36,7 @@ const jsonLd = {
 };
 ---
 <BaseLayout
-  title="Blog — Analyses de décisions & conseils en droit social (PME/PMI, cadres)"
+  title={current > 1 ? `Blog — page ${current}/${pageCount} — Analyses en droit social` : 'Blog — Analyses de décisions & conseils en droit social (PME/PMI, cadres)'}
   description="Analyses de décisions de justice et conseils pratiques du Cabinet Samuel Glaumé en droit social : licenciement, rupture conventionnelle, harcèlement, prud'hommes — pensés pour les PME/PMI, les DRH et les cadres."
   jsonLd={jsonLd}
 >
@@ -42,6 +60,11 @@ const jsonLd = {
           </article>
         ))}
       </div>
+      <nav style="display:flex; gap:1rem; margin-top:2rem; font-family:var(--font-ui); align-items:center;" aria-label="Pagination du blog">
+        {hasPrev && <a class="btn btn-outline" href={prevUrl}>← Articles plus récents</a>}
+        <span style="color:var(--muted); font-size:0.9rem;">Page {current} / {pageCount}</span>
+        {hasNext && <a class="btn btn-outline" href={nextUrl}>Articles plus anciens →</a>}
+      </nav>
     </div>
   </section>
 </BaseLayout>
