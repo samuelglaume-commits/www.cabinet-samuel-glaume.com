@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export function slugify(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+  return tags.map((tag) => ({
+    params: { tag: slugify(tag) },
+    props: {
+      tag,
+      posts: posts
+        .filter((p) => p.data.tags.includes(tag))
+        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+const title = `Articles « ${tag} » — Blog droit du travail`;
+const description = `Tous les articles du blog du Cabinet Samuel Glaumé sur le thème « ${tag} » : analyses de décisions et conseils pratiques en droit du travail pour PME/PMI et cadres d'Île-de-France.`;
+---
+<BaseLayout title={title} description={description}>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Blog · Tag</p>
+        <h1>Articles « {tag} »</h1>
+        <p>{posts.length} article{posts.length > 1 ? 's' : ''} sur ce thème.</p>
+      </div>
+      <div class="post-list">
+        {posts.map((post) => (
+          <article class="post-card">
+            <p class="post-meta">
+              {post.data.pubDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+            </p>
+            <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+            <p>{post.data.description}</p>
+            <a class="card-link" href={`/blog/${post.id}/`}>Lire l'article</a>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top:2rem;"><a class="btn btn-outline" href="/blog/">Tous les articles</a></p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,13 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  name: 'À propos du Cabinet Samuel Glaumé',
-  url: 'https://www.cabinet-samuel-glaume.com/a-propos/',
-  about: { '@type': 'Attorney', name: 'Samuel Glaumé', jobTitle: 'Avocat en droit social' },
-};
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'À propos du Cabinet Samuel Glaumé',
+    url: 'https://www.cabinet-samuel-glaume.com/a-propos/',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Samuel Glaumé',
+    jobTitle: 'Avocat en droit social',
+    memberOf: { '@type': 'Organization', name: 'Barreau de Paris' },
+    knowsAbout: ['Droit du travail', 'Droit social', 'Contentieux prud\u2019homal', 'Licenciement', 'Rupture conventionnelle', 'Harcèlement au travail', 'Droit de la sécurité sociale'],
+    worksFor: { '@type': 'LegalService', name: 'Cabinet Samuel Glaumé', url: 'https://www.cabinet-samuel-glaume.com/' },
+  },
+];
 ---
 <BaseLayout
   title="À propos — Cabinet Samuel Glaumé, avocat en droit social à Paris"
@@ -32,7 +42,8 @@ const jsonLd = {
       </ul>
       <h2>Zone d'intervention</h2>
       <p>
-        La France entière : rendez-vous en présentiel à Paris (16<sup>e</sup>) et visioconférence partout sur le territoire.
+        La France entière : rendez-vous en présentiel à Paris (16<sup>e</sup>) et dans toute l'Île-de-France
+        (voir la <a href="/zones-intervention/">page zones d'intervention</a>), visioconférence partout sur le territoire.
       </p>
       <p style="margin-top:2rem;">
         <a class="btn btn-primary" href="/contact/">Prendre rendez-vous</a>

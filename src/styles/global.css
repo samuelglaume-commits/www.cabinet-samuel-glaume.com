@@ -344,3 +344,6 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--gold); outl
   .grid-3, .grid-2, .footer-grid, .form-grid { grid-template-columns: 1fr; }
   .cta-band { padding: 1.8rem; }
 }
+
+a.tag { text-decoration: none; }
+a.tag:hover { background: var(--gold); color: var(--navy-dark); }

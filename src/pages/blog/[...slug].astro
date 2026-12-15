@@ -2,54 +2,57 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 
+function slugify(s: string): string {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, all: posts },
   }));
 }
 
-const { post } = Astro.props;
+const { post, all } = Astro.props;
 const { Content } = await render(post);
 const isoDate = post.data.pubDate.toISOString().slice(0, 10);
+const isoModified = (post.data.updatedDate ?? post.data.pubDate).toISOString().slice(0, 10);
 
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.data.title,
-    description: post.data.description,
-    datePublished: isoDate,
-    dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString().slice(0, 10),
-    author: { '@type': 'Person', name: 'Samuel Glaumé', jobTitle: 'Avocat en droit social' },
-    publisher: { '@type': 'LegalService', name: 'Cabinet Samuel Glaumé', url: 'https://www.cabinet-samuel-glaume.com/' },
-    mainEntityOfPage: `https://www.cabinet-samuel-glaume.com/blog/${post.id}/`,
-    inLanguage: 'fr-FR',
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://www.cabinet-samuel-glaume.com/' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.cabinet-samuel-glaume.com/blog/' },
-      { '@type': 'ListItem', position: 3, name: post.data.title, item: `https://www.cabinet-samuel-glaume.com/blog/${post.id}/` },
-    ],
-  },
-];
+const related = all
+  .filter((p) => p.id !== post.id && p.data.tags.some((t) => post.data.tags.includes(t)))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: isoDate,
+  dateModified: isoModified,
+  author: { '@type': 'Person', name: 'Samuel Glaumé', jobTitle: 'Avocat en droit social' },
+  publisher: { '@type': 'LegalService', name: 'Cabinet Samuel Glaumé', url: 'https://www.cabinet-samuel-glaume.com/' },
+  mainEntityOfPage: `https://www.cabinet-samuel-glaume.com/blog/${post.id}/`,
+  inLanguage: 'fr-FR',
+  keywords: post.data.tags.join(', '),
+};
 ---
 <BaseLayout
   title={post.data.title}
   description={post.data.description}
   ogType="article"
   jsonLd={jsonLd}
+  publishedTime={isoDate}
+  modifiedTime={isoModified}
 >
   <section class="section">
     <div class="container">
       <article class="prose">
         <p class="post-meta">
           Publié le {post.data.pubDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
-          {post.data.tags.length > 0 && <> · {post.data.tags.map((t) => <span class="tag">{t}</span>)}</>}
+          {post.data.updatedDate && <> · mis à jour le {post.data.updatedDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</>}
+          {post.data.tags.length > 0 && <> · {post.data.tags.map((t) => <a class="tag" href={`/blog/tag/${slugify(t)}/`}>{t}</a>)}</>}
         </p>
         <h1>{post.data.title}</h1>
         <Content />
@@ -62,6 +65,20 @@ const jsonLd = [
           <a class="btn btn-outline" href="/blog/" style="margin-left:0.6rem;">Tous les articles</a>
         </p>
       </article>
+      {related.length > 0 && (
+        <aside style="margin-top:3rem;">
+          <h2 style="font-size:1.3rem;">À lire aussi</h2>
+          <div class="post-list">
+            {related.map((r) => (
+              <article class="post-card">
+                <p class="post-meta">{r.data.pubDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                <h2 style="font-size:1.15rem;"><a href={`/blog/${r.id}/`}>{r.data.title}</a></h2>
+                <p>{r.data.description}</p>
+              </article>
+            ))}
+          </div>
+        </aside>
+      )}
     </div>
   </section>
 </BaseLayout>
