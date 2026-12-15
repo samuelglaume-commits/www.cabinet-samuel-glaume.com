@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const departments = [
+  { code: '75', name: 'Paris', cities: 'tous les arrondissements (1er–20e)' },
+  { code: '92', name: 'Hauts-de-Seine', cities: 'Nanterre, Boulogne-Billancourt, Neuilly-sur-Seine, Courbevoie, Colombes, Asnières-sur-Seine, Rueil-Malmaison, Levallois-Perret' },
+  { code: '93', name: 'Seine-Saint-Denis', cities: 'Saint-Denis, Montreuil, Aubervilliers, Bobigny, Pantin, Noisy-le-Sec, Drancy, Livry-Gargan' },
+  { code: '94', name: 'Val-de-Marne', cities: 'Créteil, Vitry-sur-Seine, Saint-Maur-des-Fossés, Champigny-sur-Marne, Ivry-sur-Seine, Maisons-Alfort, Villejuif' },
+  { code: '77', name: 'Seine-et-Marne', cities: 'Melun, Meaux, Chelles, Pontault-Combault, Savigny-le-Temple, Bussy-Saint-Georges, Noisiel' },
+  { code: '78', name: 'Yvelines', cities: 'Versailles, Sartrouville, Mantes-la-Jolie, Saint-Germain-en-Laye, Houilles, Les Mureaux, Trappes, Rambouillet' },
+  { code: '91', name: 'Essonne', cities: 'Évry-Courcouronnes, Massy, Palaiseau, Corbeil-Essonnes, Viry-Châtillon, Sainte-Geneviève-des-Bois, Draveil, Athis-Mons' },
+  { code: '95', name: "Val-d'Oise", cities: 'Cergy, Argenteuil, Sarcelles, Pontoise, Garges-lès-Gonesse, Franconville, Ermont, Goussainville, Villiers-le-Bel' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: 'Cabinet Samuel Glaumé — Avocat en droit du travail',
+  url: 'https://www.cabinet-samuel-glaume.com/zones-intervention/',
+  areaServed: departments.map((d) => ({
+    '@type': 'AdministrativeArea',
+    name: `${d.name} (${d.code})`,
+  })),
+};
+---
+<BaseLayout
+  title="Zones d'intervention — Avocat droit du travail Paris & Île-de-France en présentiel, France entière en visio"
+  description="Zones d'intervention du Cabinet Samuel Glaumé : présentiel à Paris (75) et dans les 7 autres départements d'Île-de-France (92, 93, 94, 77, 78, 91, 95), visioconférence dans toute la France."
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Zones d'intervention</p>
+        <h1>Avocat en droit du travail à Paris et dans toute l'Île-de-France</h1>
+        <p>
+          Le cabinet reçoit en présentiel à Paris (16<sup>e</sup>) et se déplace dans toute l'Île-de-France pour les rendez-vous,
+          les réunions avec les représentants du personnel et les audiences. Partout ailleurs en France, les consultations
+          se tiennent en visioconférence.
+        </p>
+      </div>
+      <div class="grid-2">
+        {departments.map((d) => (
+          <article class="card">
+            <h3>{d.name} ({d.code})</h3>
+            <p>{d.cities}</p>
+          </article>
+        ))}
+      </div>
+      <div class="cta-band" style="margin-top:2.5rem;">
+        <div>
+          <h2>Votre entreprise ou votre dossier est en Île-de-France ?</h2>
+          <p>Premier rendez-vous sous 48 h ouvrées, sur place à Paris ou en visioconférence.</p>
+        </div>
+        <a class="btn btn-gold" href="/contact/">Prendre rendez-vous</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

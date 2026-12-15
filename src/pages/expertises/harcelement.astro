@@ -1,5 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const keywords = ['harcèlement', 'harcelement'];
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const related = allPosts
+  .filter((p) => {
+    const hay = `${p.id} ${p.data.tags.join(' ')}`.toLowerCase();
+    return keywords.some((k) => hay.includes(k));
+  })
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -45,6 +56,19 @@ const jsonLd = {
         de la procédure sont déterminantes.
       </blockquote>
 
+      {related.length > 0 && (
+        <section style="margin-top:2.5rem;">
+          <h2>Articles du blog sur ce thème</h2>
+          <div class="post-list">
+            {related.map((r) => (
+              <article class="post-card">
+                <p class="post-meta">{r.data.pubDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+                <h3 style="font-size:1.1rem;"><a href={`/blog/${r.id}/`}>{r.data.title}</a></h3>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
       <p style="margin-top:2rem;">
         <a class="btn btn-primary" href="/contact/">Être accompagné en urgence</a>
         <a class="btn btn-outline" href="/expertises/" style="margin-left:0.6rem;">Toutes les expertises</a>

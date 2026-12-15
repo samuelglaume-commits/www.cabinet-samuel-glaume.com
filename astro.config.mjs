@@ -4,4 +4,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://www.cabinet-samuel-glaume.com',
   integrations: [sitemap()],
+  build: {
+    inlineStylesheets: 'auto',
+  },
 });

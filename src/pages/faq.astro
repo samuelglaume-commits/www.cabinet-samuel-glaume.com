@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqs = [
+  {
+    q: 'Quel est le délai pour contester un licenciement ?',
+    a: "Le salarié dispose d'un délai de 12 mois à compter de la notification du licenciement pour saisir le conseil de prud'hommes. Il est toutefois recommandé d'agir rapidement pour préserver les preuves et les témoignages.",
+  },
+  {
+    q: "Quelle différence entre licenciement pour motif personnel et licenciement économique ?",
+    a: "Le licenciement pour motif personnel repose sur la personne du salarié (insuffisance professionnelle, faute). Le licenciement économique repose sur la situation de l'entreprise (difficultés, suppression de poste) et déclenche une procédure renforcée : consultation du CSE, plan de sauvegarde de l'emploi (PSE) au-delà de seuils, obligation de reclassement.",
+  },
+  {
+    q: 'Comment est calculée l\u2019indemnité de licenciement ?',
+    a: "L'indemnité légale est d'au moins 1/4 de mois de salaire par année d'ancienneté jusqu'à 10 ans, puis 1/3 au-delà. La convention collective peut prévoir un montant plus favorable. S'y ajoutent l'indemnité compensatrice de préavis et le solde de tout compte.",
+  },
+  {
+    q: 'La rupture conventionnelle ouvre-t-elle droit au chômage ?',
+    a: "Oui. La rupture conventionnelle homologuée (ou, pour les salariés non protégés, enregistrée auprès de l'administration) ouvre droit aux allocations chômage, comme un licenciement. C'est précisément ce qui distingue une vraie rupture conventionnelle d'un licenciement déguisé.",
+  },
+  {
+    q: 'Que faire en premier en cas de harcèlement moral au travail ?',
+    a: "Documentez les faits (dates, écrits, témoins), alertez par écrit les RH et le CSE, et consultez le médecin du travail. Avant toute action en justice, faites analyser votre dossier par un avocat : la résiliation judiciaire du contrat, les dommages-intérêts et la protection contre le licenciement en dépendent.",
+  },
+  {
+    q: 'Qui peut être placé au forfait jours ?',
+    a: "Uniquement les salariés ayant une réelle autonomie dans l'organisation de leur emploi du temps (souvent des cadres), et lorsqu'un accord collectif le prévoit. Un forfait jours mal appliqué peut être requalifié, avec rappel d'heures supplémentaires à la clé.",
+  },
+  {
+    q: 'Peut-on être licencié pendant un arrêt maladie ?',
+    a: "Le salarié en arrêt maladie bénéficie d'une protection : son licenciement est en principe nul s'il est motivé par son état de santé. Un licenciement pour un autre motif peut toutefois intervenir si la procédure est strictement respectée.",
+  },
+  {
+    q: "Combien coûtent les honoraires d'un avocat en droit du travail ?",
+    a: "Les honoraires sont fixés par écrit avant toute intervention (convention d'honoraires), au forfait ou au temps passé selon le dossier. Des aides existent : aide juridictionnelle selon les ressources et prise en charge par votre protection juridique. Voir la page Honoraires.",
+  },
+  {
+    q: 'Une PME doit-elle consulter le CSE avant un licenciement ?',
+    a: "Oui, dès 11 salariés, le CSE doit être informé et consulté. En cas de licenciement économique collectif, des règles renforcées s'appliquent (PSE, information de l'administration). Un licenciement mené sans le CSE est irrégulier et peut être annulé.",
+  },
+  {
+    q: "Comment se déroule une procédure devant le conseil de prud'hommes ?",
+    a: "La procédure comporte une phase de conciliation (bureau de conciliation) puis, à défaut d'accord, un jugement (bureau de jugement, avec départage si nécessaire), susceptible d'appel. Les délais varient selon les conseils de prud'hommes d'Île-de-France ; comptez souvent 12 à 24 mois jusqu'au jugement.",
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': 'https://www.cabinet-samuel-glaume.com/faq/#webpage',
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: '.faq summary, .faq p' },
+  },
+];
+---
+<BaseLayout
+  title="FAQ — Questions fréquentes en droit du travail (licenciement, rupture, harcèlement, prud'hommes)"
+  description="Réponses aux questions les plus fréquentes en droit du travail : délais de recours, indemnités de licenciement, rupture conventionnelle, harcèlement, forfait jours, honoraires d'avocat, procédure prud'homale."
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h1>Questions fréquentes en droit du travail</h1>
+        <p>Les réponses claires aux questions que se posent dirigeants de PME/PMI, DRH et cadres en Île-de-France.</p>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <div class="cta-band" style="margin-top:2.5rem;">
+        <div>
+          <h2>Votre question n'est pas ici ?</h2>
+          <p>Posez-la directement au cabinet : réponse sous 24 h ouvrées.</p>
+        </div>
+        <a class="btn btn-gold" href="/contact/">Contacter le cabinet</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
